@@ -1,0 +1,140 @@
+using UnityEngine;
+using System.Runtime.InteropServices;
+
+public class CircularMovement : MonoBehaviour
+{
+    [Header("Movement Settings")]
+    [SerializeField] private float radius = 2f;           // 원의 반지름
+    [SerializeField] private float speed = 2f;            // 회전 속도
+    [SerializeField] private bool clockwise = true;       // 시계방향 여부
+    
+    private Vector3 centerPosition;
+    private float angle = 0f;
+    private bool stateLoaded = false;  // Firebase에서 상태를 불러왔는지 확인
+
+    // JavaScript 함수 호출 (WebGL 빌드에서만 작동)
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [DllImport("__Internal")]
+    private static extern void SaveRotationDirection(bool clockwise);
+#endif
+
+    private void Start()
+    {
+        // 시작 위치를 중심점으로 설정
+        centerPosition = transform.position;
+        
+        // JavaScript에 초기 상태 요청
+        RequestInitialState();
+    }
+
+    private void Update()
+    {
+        // 각도 업데이트 (시계방향/반시계방향)
+        angle += speed * Time.deltaTime * (clockwise ? -1f : 1f);
+        
+        // 원형 궤도 계산
+        float x = centerPosition.x + Mathf.Cos(angle) * radius;
+        float y = centerPosition.y + Mathf.Sin(angle) * radius;
+        
+        // 위치 업데이트
+        transform.position = new Vector3(x, y, transform.position.z);
+        
+        // 마우스 클릭 감지 (2D용)
+        if (Input.GetMouseButtonDown(0))
+        {
+            CheckMouseClick();
+        }
+    }
+
+    private void CheckMouseClick()
+    {
+        Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);
+        
+        if (hit.collider != null && hit.collider.gameObject == gameObject)
+        {
+            Debug.Log("🖱️ Bed 클릭 감지됨!");
+            ToggleDirection();
+        }
+    }
+
+    // OnMouseDown 대체용 - 혹시 작동하면 둘 다 있어도 무방
+    private void OnMouseDown()
+    {
+        Debug.Log("🖱️ OnMouseDown 작동!");
+        ToggleDirection();
+    }
+
+    /// <summary>
+    /// 회전 방향을 전환하고 JavaScript/Firebase에 저장
+    /// </summary>
+    public void ToggleDirection()
+    {
+        clockwise = !clockwise;
+        Debug.Log($"회전 방향 변경: {(clockwise ? "시계방향" : "반시계방향")}");
+        
+        // JavaScript로 상태 전송 (WebGL 빌드에서만)
+        SendStateToJavaScript();
+    }
+
+    /// <summary>
+    /// JavaScript에 초기 상태 요청
+    /// </summary>
+    private void RequestInitialState()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // JavaScript의 LoadRotationDirection() 함수 호출
+        Application.ExternalCall("LoadRotationDirection");
+#else
+        Debug.Log("에디터 모드: JavaScript 통신 불가");
+#endif
+    }
+
+    /// <summary>
+    /// JavaScript에서 호출할 함수 - 초기 상태 설정
+    /// </summary>
+    /// <param name="isClockwise">1=시계방향, 0=반시계방향</param>
+    public void SetRotationDirection(int isClockwise)
+    {
+        clockwise = isClockwise == 1;
+        stateLoaded = true;
+        Debug.Log($"Firebase에서 상태 로드 완료: {(clockwise ? "시계방향" : "반시계방향")}");
+    }
+
+    /// <summary>
+    /// 현재 상태를 JavaScript로 전송
+    /// </summary>
+    private void SendStateToJavaScript()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        SaveRotationDirection(clockwise);
+#else
+        Debug.Log($"[테스트] JavaScript로 전송: clockwise={clockwise}");
+#endif
+    }
+    
+    // Gizmo로 원형 궤도 시각화 (에디터에서만 보임)
+    private void OnDrawGizmosSelected()
+    {
+        Vector3 center = Application.isPlaying ? centerPosition : transform.position;
+        
+        Gizmos.color = Color.yellow;
+        
+        // 원 그리기
+        int segments = 50;
+        float angleStep = 2f * Mathf.PI / segments;
+        Vector3 prevPoint = center + new Vector3(Mathf.Cos(0) * radius, Mathf.Sin(0) * radius, 0);
+        
+        for (int i = 1; i <= segments; i++)
+        {
+            float currentAngle = angleStep * i;
+            Vector3 newPoint = center + new Vector3(Mathf.Cos(currentAngle) * radius, Mathf.Sin(currentAngle) * radius, 0);
+            Gizmos.DrawLine(prevPoint, newPoint);
+            prevPoint = newPoint;
+        }
+        
+        // 중심점 표시 (방향에 따라 색상 변경)
+        Gizmos.color = clockwise ? Color.red : Color.blue;
+        Gizmos.DrawWireSphere(center, 0.1f);
+    }
+}
