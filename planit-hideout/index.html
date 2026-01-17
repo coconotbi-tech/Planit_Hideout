@@ -149,7 +149,7 @@
     <div id="unity-container">
         <div id="loading-screen">
             <div class="loading-content">
-                <div class="loading-logo">� Plan it Hideout</div>
+                <div class="loading-logo">🏡 Plan it Hideout</div>
                 <div class="loading-text" id="loading-message">방 불러오는 중...</div>
                 <div class="progress-container">
                     <div class="progress-bar" id="progress-bar"></div>
@@ -167,8 +167,27 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
 
     <script>
+        // ========================================
+        // 브라우저 뒤로가기/종료 감지 - 자동 저장
+        // ========================================
+        window.addEventListener('beforeunload', function (e) {
+            // 방이 로드되어 있고, 저장되지 않은 변경사항이 있으면 저장
+            if (window.currentRoomId && window.unityInstance) {
+                console.log("🚪 브라우저 종료/뒤로가기 - 자동 저장 시도");
+
+                // Unity에서 즉시 스크린샷 캡처하도록 요청
+                // (비동기이므로 완전히 완료되지 않을 수 있지만, 시도는 함)
+                try {
+                    window.unityInstance.SendMessage('GameManager', 'MarkDirtyAndScheduleSave', '');
+                } catch (error) {
+                    console.warn("⚠️ Unity 저장 호출 실패:", error);
+                }
+            }
+        });
+
         // ========================================
         // Firebase 설정 테스트
         // ========================================
@@ -265,21 +284,34 @@
             })
                 .then((instance) => {
                     unityInstance = instance;
+                    window.unityInstance = instance; // 전역 저장 (beforeunload에서 사용)
 
                     updateLoadingProgress(60, 'Unity 로드 완료! 가구 배치 불러오는 중...');
                     loadingState.unityLoaded = true;
 
                     console.log("✅ Unity 로드 완료");
 
-                    // Extract roomSize from URL parameter
+                    // Extract roomSize and roomId from URL parameters
                     const urlParams = new URLSearchParams(window.location.search);
                     const roomSize = urlParams.get('roomSize');
+                    const roomId = urlParams.get('roomId');
 
-                    if (roomSize) {
+                    // Store roomId globally for later use
+                    window.currentRoomId = roomId;
+
+                    if (roomId) {
+                        console.log(`📐 방 로드 요청: roomId=${roomId}, size=${roomSize}`);
+                        // Send roomId to Unity to load existing room
+                        unityInstance.SendMessage('GameManager', 'LoadRoom', roomId);
+
+                        if (roomSize) {
+                            unityInstance.SendMessage('GameManager', 'SetRoomSizeFromJS', roomSize);
+                        }
+                    } else if (roomSize) {
+                        // New room creation (legacy flow)
                         const size = parseInt(roomSize);
                         if (size >= 5 && size <= 8) {
-                            console.log(`📐 URL에서 방 크기 전달: ${size}x${size}`);
-                            // Send roomSize to Unity GameManager (which has TestSpawner component)
+                            console.log(`📐 새 방 생성: ${size}x${size}`);
                             unityInstance.SendMessage('GameManager', 'SetRoomSizeFromJS', size.toString());
                         } else {
                             console.warn(`⚠️ 유효하지 않은 roomSize: ${roomSize}. 기본값 사용`);
@@ -503,7 +535,75 @@
                     console.error(`❌ ${furnitureId} 로드 실패:`, error);
                 });
         }
+
+        // ========================================
+        // 썸네일 저장 (Unity에서 호출) - Firestore Base64 방식
+        // ========================================
+        async function CaptureAndSaveThumbnail(roomId, base64Image) {
+            if (!roomId || !base64Image) {
+                console.error("❌ roomId 또는 base64Image가 없습니다");
+                return;
+            }
+
+            console.log(`📸 썸네일 저장 시작: roomId=${roomId}`);
+
+            try {
+                // Base64 이미지를 Firestore에 직접 저장 (Storage 불필요!)
+                let thumbnailBase64 = base64Image;
+
+                // Data URL 형식이면 순수 Base64만 추출
+                if (base64Image.includes(',')) {
+                    thumbnailBase64 = base64Image.split(',')[1];
+                }
+
+                // Data URL 형식으로 저장 (img src에서 바로 사용 가능)
+                const dataUrl = `data:image/png;base64,${thumbnailBase64}`;
+
+                console.log(`📦 Base64 크기: ${thumbnailBase64.length} 문자 (약 ${Math.round(thumbnailBase64.length * 0.75 / 1024)}KB)`);
+
+                // Firestore 업데이트 (Base64 썸네일 + 수정 시간)
+                await db.collection("users")
+                    .doc(userId)
+                    .collection("rooms")
+                    .doc(roomId)
+                    .update({
+                        thumbnailBase64: dataUrl,  // Data URL 형식으로 저장
+                        lastModified: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+
+                console.log("✅ 썸네일 저장 완료 (Firestore Base64)");
+            } catch (error) {
+                console.error("❌ 썸네일 저장 실패:", error);
+            }
+        }
+
+        // 방 수정 시간만 업데이트 (Unity에서 호출)
+        async function UpdateRoomTimestamp(roomId) {
+            if (!roomId || !userId) {
+                console.warn("⚠️ roomId 또는 userId가 없습니다");
+                return;
+            }
+
+            try {
+                await db.collection("users")
+                    .doc(userId)
+                    .collection("rooms")
+                    .doc(roomId)
+                    .update({
+                        lastModified: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+
+                console.log(`✅ 방 시간 업데이트 완료: ${roomId}`);
+            } catch (error) {
+                console.error("❌ 방 시간 업데이트 실패:", error);
+            }
+        }
+
+        // 전역으로 노출 (WebGLBridge.jslib에서 호출)
+        window.CaptureAndSaveThumbnail = CaptureAndSaveThumbnail;
+        window.UpdateRoomTimestamp = UpdateRoomTimestamp;
     </script>
 </body>
 
 </html>
+```

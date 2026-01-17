@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7224685839529772799}
   - component: {fileID: 398723571234419249}
   - component: {fileID: 8648519718860219897}
+  - component: {fileID: 6019836051628904074}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -109,3 +110,18 @@ MonoBehaviour:
   roomSize: {x: 5, y: 5}
   bedData: {fileID: 11400000, guid: 34d3a82e16e03f248a29f696aea05e18, type: 2}
   chairData: {fileID: 11400000, guid: e7df797f976250c4eb786196b377d826, type: 2}
+--- !u!114 &6019836051628904074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3166334112223844700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b655c9856320bd741b0be2841cb2a316, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomDataManager
+  thumbnailCamera: {fileID: 1531883488022253550, guid: 51d97de5eaa12494c9d9ed635d1e9c80, type: 3}
+  thumbnailResolution: 512
+  autoSaveDelay: 3

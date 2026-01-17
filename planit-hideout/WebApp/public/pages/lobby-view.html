@@ -32,155 +32,17 @@
     </div>
   </header>
   <section>
-    <div class="list_wrap">
-      <ul>
-        <li>
-          <a href="../../../index.html">
-            <div class="room_img">
-              <img src="../image/common/room_01.png" alt="room 01" />
-            </div>
-            <div class="room_content">
-              <div class="user_name">
-                <p>Daily study</p>
-              </div>
-              <div class="user_sub_txt">
-                <span>3 taskes left</span>
-                <span>수정 3시간전</span>
-              </div>
-              <div class="user_img">
-                <img src="../image/common/user_01.jpg" alt="user_01" />
-                <img src="../image/common/user_02.jpg" alt="user_02" />
-                <img src="../image/common/user_03.jpg" alt="user_03" />
-              </div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="../../../index.html">
-            <div class="room_img">
-              <img src="../image/common/room_01.png" alt="room 01" />
-            </div>
-            <div class="room_content">
-              <div class="user_name">
-                <p>Daily study</p>
-              </div>
-              <div class="user_sub_txt">
-                <span>3 taskes left</span>
-                <span>수정 3시간전</span>
-              </div>
-              <div class="user_img">
-                <img src="../image/common/user_01.jpg" alt="user_01" />
-                <img src="../image/common/user_02.jpg" alt="user_02" />
-                <img src="../image/common/user_03.jpg" alt="user_03" />
-              </div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="../../index.html">
-            <div class="room_img">
-              <img src="../image/common/room_01.png" alt="room 01" />
-            </div>
-            <div class="room_content">
-              <div class="user_name">
-                <p>Daily study</p>
-              </div>
-              <div class="user_sub_txt">
-                <span>3 taskes left</span>
-                <span>수정 3시간전</span>
-              </div>
-              <div class="user_img">
-                <img src="../image/common/user_01.jpg" alt="user_01" />
-                <img src="../image/common/user_02.jpg" alt="user_02" />
-                <img src="../image/common/user_03.jpg" alt="user_03" />
-              </div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="../../index.html">
-            <div class="room_img">
-              <img src="../image/common/room_01.png" alt="room 01" />
-            </div>
-            <div class="room_content">
-              <div class="user_name">
-                <p>Daily study</p>
-              </div>
-              <div class="user_sub_txt">
-                <span>3 taskes left</span>
-                <span>수정 3시간전</span>
-              </div>
-              <div class="user_img">
-                <img src="../image/common/user_01.jpg" alt="user_01" />
-                <img src="../image/common/user_02.jpg" alt="user_02" />
-                <img src="../image/common/user_03.jpg" alt="user_03" />
-              </div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="../../index.html">
-            <div class="room_img">
-              <img src="../image/common/room_01.png" alt="room 01" />
-            </div>
-            <div class="room_content">
-              <div class="user_name">
-                <p>Daily study</p>
-              </div>
-              <div class="user_sub_txt">
-                <span>3 taskes left</span>
-                <span>수정 3시간전</span>
-              </div>
-              <div class="user_img">
-                <img src="../image/common/user_01.jpg" alt="user_01" />
-                <img src="../image/common/user_02.jpg" alt="user_02" />
-                <img src="../image/common/user_03.jpg" alt="user_03" />
-              </div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="../../index.html">
-            <div class="room_img">
-              <img src="../image/common/room_01.png" alt="room 01" />
-            </div>
-            <div class="room_content">
-              <div class="user_name">
-                <p>Daily study</p>
-              </div>
-              <div class="user_sub_txt">
-                <span>3 taskes left</span>
-                <span>수정 3시간전</span>
-              </div>
-              <div class="user_img">
-                <img src="../image/common/user_01.jpg" alt="user_01" />
-                <img src="../image/common/user_02.jpg" alt="user_02" />
-                <img src="../image/common/user_03.jpg" alt="user_03" />
-              </div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="../../index.html">
-            <div class="room_img">
-              <img src="../image/common/room_01.png" alt="room 01" />
-            </div>
-            <div class="room_content">
-              <div class="user_name">
-                <p>Daily study</p>
-              </div>
-              <div class="user_sub_txt">
-                <span>3 taskes left</span>
-                <span>수정 3시간전</span>
-              </div>
-              <div class="user_img">
-                <img src="../image/common/user_01.jpg" alt="user_01" />
-                <img src="../image/common/user_02.jpg" alt="user_02" />
-                <img src="../image/common/user_03.jpg" alt="user_03" />
-              </div>
-            </div>
-          </a>
-        </li>
+    <!-- Empty State (방이 없을 때) -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <div class="empty-icon">🏠</div>
+      <h2>아직 생성된 방이 없습니다</h2>
+      <p>+ 버튼을 눌러 첫 번째 아지트를 만들어보세요!</p>
+    </div>
+
+    <!-- Room List (방 목록) -->
+    <div class="list_wrap" id="roomList">
+      <ul id="roomListContainer">
+        <!-- 방 목록이 여기에 동적으로 추가됩니다 -->
       </ul>
     </div>
   </section>
@@ -197,7 +59,12 @@
     <div class="modal-backdrop"></div>
     <div class="modal-content">
       <h2>새 방 만들기</h2>
-      <p class="modal-description">방 크기를 선택하세요 (5~8)</p>
+      <p class="modal-description">방 이름과 크기를 입력하세요</p>
+      <div class="input-group">
+        <label for="roomNameInput">방 이름</label>
+        <input type="text" id="roomNameInput" placeholder="예: Daily study, 작업실" maxlength="20" />
+        <span class="input-hint">최대 20자</span>
+      </div>
       <div class="input-group">
         <label for="roomSizeInput">방 크기</label>
         <input type="number" id="roomSizeInput" min="5" max="8" step="1" value="5" placeholder="5~8 사이 숫자 입력" />
@@ -332,22 +199,215 @@
     .btn-create:active {
       transform: translateY(0);
     }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      text-align: center;
+      color: #666;
+    }
+
+    .empty-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .empty-state h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      color: #999;
+    }
   </style>
 
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+
   <script>
-    // Modal elements
+    // ========================================
+    // Firebase 초기화
+    // ========================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyAM2Byx0gq7NiiNcpxaLNSlN7LCVQhqqBo",
+      authDomain: "planithideout.firebaseapp.com",
+      projectId: "planithideout",
+      storageBucket: "planithideout.firebasestorage.app",
+      messagingSenderId: "61513627379",
+      appId: "1:61513627379:web:cce336f83c13c90a016986",
+      measurementId: "G-T67KQM6V5G"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+    const storage = firebase.storage();
+
+    let userId = null;
+
+    // Firebase 로그인 및 방 목록 로드
+    auth.signInAnonymously()
+      .then((userCredential) => {
+        userId = userCredential.user.uid;
+        console.log("✅ Firebase 로그인 성공:", userId);
+        loadRooms(); // 방 목록 불러오기
+      })
+      .catch((error) => {
+        console.error("❌ Firebase 로그인 실패:", error);
+      });
+
+    // ========================================
+    // 방 관리 함수들
+    // ========================================
+
+    // 방 목록 불러오기
+    async function loadRooms() {
+      if (!userId) {
+        console.warn("⚠️ 로그인 대기 중...");
+        return;
+      }
+
+      try {
+        const snapshot = await db.collection("users")
+          .doc(userId)
+          .collection("rooms")
+          .orderBy("lastModified", "desc")
+          .get();
+
+        const roomListContainer = document.getElementById('roomListContainer');
+        const emptyState = document.getElementById('emptyState');
+        const roomList = document.getElementById('roomList');
+
+        if (snapshot.empty) {
+          // 방이 없을 때
+          emptyState.style.display = 'flex';
+          roomList.style.display = 'none';
+          console.log("ℹ️ 생성된 방이 없습니다");
+        } else {
+          // 방이 있을 때
+          emptyState.style.display = 'none';
+          roomList.style.display = 'block';
+          roomListContainer.innerHTML = ''; // 기존 목록 초기화
+
+          snapshot.forEach((doc) => {
+            const room = doc.data();
+            const roomId = doc.id;
+            createRoomCard(roomId, room);
+          });
+
+          console.log(`✅ ${snapshot.size}개의 방을 불러왔습니다`);
+        }
+      } catch (error) {
+        console.error("❌ 방 목록 로드 실패:", error);
+      }
+    }
+
+    // 방 카드 생성
+    function createRoomCard(roomId, room) {
+      const roomListContainer = document.getElementById('roomListContainer');
+
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `../../../index.html?roomId=${roomId}&roomSize=${room.roomSize}`;
+
+      const timeAgo = getTimeAgo(room.lastModified);
+      // Base64 이미지 또는 기본 이미지
+      const thumbnailSrc = room.thumbnailBase64 || '../image/common/room_01.png';
+
+      a.innerHTML = `
+        <div class="room_img">
+          <img src="${thumbnailSrc}" alt="${room.roomName}" onerror="this.src='../image/common/room_01.png'" />
+        </div>
+        <div class="room_content">
+          <div class="user_name">
+            <p>${room.roomName}</p>
+          </div>
+          <div class="user_sub_txt">
+            <span>${room.roomSize}x${room.roomSize} 방</span>
+            <span>${timeAgo}</span>
+          </div>
+        </div>
+      `;
+
+      li.appendChild(a);
+      roomListContainer.appendChild(li);
+    }
+
+    // 시간 경과 계산
+    function getTimeAgo(timestamp) {
+      if (!timestamp) return '방금 전';
+
+      const now = new Date();
+      const past = timestamp.toDate();
+      const diffMs = now - past;
+      const diffMins = Math.floor(diffMs / 60000);
+      const diffHours = Math.floor(diffMins / 60);
+      const diffDays = Math.floor(diffHours / 24);
+
+      if (diffMins < 1) return '방금 전';
+      if (diffMins < 60) return `${diffMins}분 전`;
+      if (diffHours < 24) return `${diffHours}시간 전`;
+      if (diffDays < 7) return `${diffDays}일 전`;
+      return past.toLocaleDateString('ko-KR');
+    }
+
+    // 방 생성
+    async function createRoom(roomName, roomSize) {
+      if (!userId) {
+        alert('로그인 중입니다. 잠시 후 다시 시도해주세요.');
+        return null;
+      }
+
+      try {
+        const roomRef = await db.collection("users")
+          .doc(userId)
+          .collection("rooms")
+          .add({
+            roomName: roomName,
+            roomSize: roomSize,
+            thumbnailBase64: "",  // Base64 이미지 (Storage 대신)
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            lastModified: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+        console.log(`✅ 방 생성 완료: ${roomRef.id}`);
+        return roomRef.id;
+      } catch (error) {
+        console.error("❌ 방 생성 실패:", error);
+        alert('방 생성에 실패했습니다.');
+        return null;
+      }
+    }
+
+    // ========================================
+    // 모달 관리
+    // ========================================
     const modal = document.getElementById('roomSizeModal');
     const addBtn = document.querySelector('.btn_add button');
     const cancelBtn = document.getElementById('cancelBtn');
     const createBtn = document.getElementById('createBtn');
     const backdrop = document.querySelector('.modal-backdrop');
+    const roomNameInput = document.getElementById('roomNameInput');
     const roomSizeInput = document.getElementById('roomSizeInput');
 
     // Open modal
     addBtn.addEventListener('click', (e) => {
       e.preventDefault();
       modal.style.display = 'block';
-      roomSizeInput.focus();
+      roomNameInput.value = ''; // 초기화
+      roomSizeInput.value = 5; // 기본값
+      roomNameInput.focus();
     });
 
     // Close modal function
@@ -369,21 +429,53 @@
     });
 
     // Create room
-    createBtn.addEventListener('click', () => {
+    createBtn.addEventListener('click', async () => {
+      const roomName = roomNameInput.value.trim();
       const size = parseInt(roomSizeInput.value);
 
       // Validation
+      if (!roomName) {
+        alert('방 이름을 입력해주세요.');
+        roomNameInput.focus();
+        return;
+      }
+
+      if (roomName.length > 20) {
+        alert('방 이름은 최대 20자까지 입력 가능합니다.');
+        roomNameInput.focus();
+        return;
+      }
+
       if (isNaN(size) || size < 5 || size > 8) {
         alert('방 크기는 5~8 사이여야 합니다.');
         roomSizeInput.focus();
         return;
       }
 
-      // Navigate to Unity with roomSize parameter
-      window.location.href = `../../../index.html?roomSize=${size}`;
+      // 버튼 비활성화 (중복 생성 방지)
+      createBtn.disabled = true;
+      createBtn.textContent = '생성 중...';
+
+      // 방 생성
+      const roomId = await createRoom(roomName, size);
+
+      if (roomId) {
+        // 생성 성공 - Unity로 이동
+        window.location.href = `../../../index.html?roomId=${roomId}&roomSize=${size}`;
+      } else {
+        // 생성 실패 - 버튼 복구
+        createBtn.disabled = false;
+        createBtn.textContent = '생성';
+      }
     });
 
     // Allow Enter key to create
+    roomNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        createBtn.click();
+      }
+    });
+
     roomSizeInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         createBtn.click();

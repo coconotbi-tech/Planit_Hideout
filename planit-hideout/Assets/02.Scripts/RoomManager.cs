@@ -38,6 +38,7 @@ public class RoomManager : MonoBehaviour
 
     // Public properties
     public Vector2Int RoomSize => roomSize;
+    public Vector2Int CurrentRoomSize => roomSize; // RoomDataManager에서 사용
     public int CurrentTileSkinIndex => currentTileSkinIndex;
 
     private void Awake()

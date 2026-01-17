@@ -53,6 +53,12 @@ public class TestSpawner : MonoBehaviour
         RoomManager.Instance.GenerateRoom(size, size, 0);
         roomGenerated = true;
 
+        // 썸네일 카메라 업데이트 (방 크기 변경 시)
+        if (RoomDataManager.Instance != null)
+        {
+            RoomDataManager.Instance.UpdateThumbnailCamera(size, size);
+        }
+
         // 침대 생성 (중앙 부근)
         int centerX = size / 2;
         int centerY = size / 2;

@@ -87,6 +87,12 @@ public class FurnitureManager : MonoBehaviour
 #else
         Debug.Log($"[테스트] {furnitureId} 그리드 저장: {gridPos}, 스킨: {skinIndex}");
 #endif
+
+        // 가구 이동 시 자동 저장 예약 (디바운싱)
+        if (RoomDataManager.Instance != null)
+        {
+            RoomDataManager.Instance.MarkDirtyAndScheduleSave();
+        }
     }
 
     /// <summary>
