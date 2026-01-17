@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6038201306465800417}
   - component: {fileID: 7224685839529772799}
   - component: {fileID: 398723571234419249}
+  - component: {fileID: 8648519718860219897}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -93,3 +94,18 @@ MonoBehaviour:
   grid: {fileID: 0}
   tileSkins:
   - {fileID: 11400000, guid: 56e67a558a2e8d04bb8b57dc2563e43f, type: 2}
+--- !u!114 &8648519718860219897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3166334112223844700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c595e2b4357378b4a8383ee401c17203, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestSpawner
+  roomSize: {x: 5, y: 5}
+  bedData: {fileID: 11400000, guid: 34d3a82e16e03f248a29f696aea05e18, type: 2}
+  chairData: {fileID: 11400000, guid: e7df797f976250c4eb786196b377d826, type: 2}

@@ -262,26 +262,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &270106556 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3166334112223844700, guid: 6a531521102e9e241803655def036705, type: 3}
-  m_PrefabInstance: {fileID: 2059263556230518795}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &270106562
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 270106556}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c595e2b4357378b4a8383ee401c17203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestSpawner
-  roomSize: {x: 5, y: 5}
-  bedData: {fileID: 11400000, guid: 34d3a82e16e03f248a29f696aea05e18, type: 2}
-  chairData: {fileID: 11400000, guid: e7df797f976250c4eb786196b377d826, type: 2}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -3693,10 +3673,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3166334112223844700, guid: 6a531521102e9e241803655def036705, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 270106562}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6a531521102e9e241803655def036705, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
